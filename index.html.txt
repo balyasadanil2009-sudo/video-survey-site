@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+        .survey h3 {
+            text-align: center;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            background: #3498db;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            background: #2c3e50;
+            color: white;
+        }
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Веб-сторінка з мультимедійним вмістом</h1>
+    <p>Перегляньте відео та дайте відповідь на запитання нижче.</p>
+</header>
+
+<section>
+    <h2>🎬 Відео-ролик</h2>
+    <!-- Ви можете замінити video.mp4 на своє відео -->
+    <video controls>
+        <source src="video.mp4" type="video/mp4">
+        Ваш браузер не підтримує відео.
+    </video>
+</section>
+
+<section>
+    <div class="survey">
+        <h3>📝 Опитування</h3>
+        <form id="quizForm">
+            <p><strong>1. Яка основна тема відео?</strong></p>
+            <input type="radio" name="q1" value="a"> Освіта<br>
+            <input type="radio" name="q1" value="b"> Технології<br>
+            <input type="radio" name="q1" value="c"> Розваги<br><br>
+
+            <p><strong>2. Чи було відео інформативним?</strong></p>
+            <input type="radio" name="q2" value="yes"> Так<br>
+            <input type="radio" name="q2" value="no"> Ні<br><br>
+
+            <button type="button" onclick="checkAnswers()">Відправити</button>
+            <div id="result"></div>
+        </form>
+    </div>
+</section>
+
+<footer>
+    © 2026 Веб-сторінка з відео та опитуванням
+</footer>
+
+<script>
+function checkAnswers() {
+    const q1 = document.querySelector('input[name="q1"]:checked');
+    const q2 = document.querySelector('input[name="q2"]:checked');
+    const result = document.getElementById('result');
+
+    if (!q1 || !q2) {
+        result.innerHTML = "Будь ласка, дайте відповіді на всі запитання.";
+        result.style.color = "red";
+        return;
+    }
+
+    let score = 0;
+
+    if (q1.value === "b") score++;
+    if (q2.value === "yes") score++;
+
+    result.style.color = "green";
+    result.innerHTML = "Ваш результат: " + score + " з 2 правильних відповідей.";
+}
+</script>
+
+</body>
+</html>
